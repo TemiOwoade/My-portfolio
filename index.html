@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temi Owoade · Design Lead, AI-enabled design systems</title>
+<meta name="description" content="Temi Owoade is a Design Lead for AI-enabled design systems and experience design for intelligent systems and physical spaces. Selected case studies.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Temi Owoade · Design Lead, AI-enabled design systems">
+<meta property="og:description" content="AI-enabled design systems and experience design for intelligent systems. Selected case studies.">
+<meta property="og:image" content="https://temi-owoade.netlify.app/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+ --bg:#F7F7F5;--ink:#141414;--muted:#6B6B68;--faint:#B9B9B4;--rule:#E4E4E0;--chip:#ECECE8;
+ --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ --serif:"Newsreader",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#EDEDEA;--muted:#9A9A95;--faint:#4A4A46;--rule:#262624;--chip:#1E1E1C}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,backdrop-filter .3s}
+.top.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:500;justify-self:start}
+.brand .mark{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.brand:hover .mark{transform:rotate(90deg)}
+.nav{display:flex;gap:22px;font-weight:500;color:var(--muted)}
+.nav a{transition:color .2s}.nav a:hover,.nav a.on{color:var(--ink)}
+.ext{justify-self:end;display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:var(--chip);font-weight:500;font-size:14px;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 72px;overflow:hidden}
+#field{position:absolute;inset:0 0 34% 0;width:100%;height:66%;display:block}
+.hero:after{content:"";position:absolute;left:0;right:0;top:40%;height:26%;background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),var(--bg));pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;align-items:end}
+.statement{font-size:clamp(2.3rem,4.3vw,3.7rem);line-height:1.06;letter-spacing:-.028em;font-weight:400;margin:0;max-width:18ch}
+.statement .w{white-space:nowrap;display:inline-block;text-align:left}
+.caret{display:inline-block;width:3px;height:.82em;background:var(--ink);margin-left:4px;vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.side{max-width:440px;justify-self:end;width:100%;min-width:0}
+.side p{margin:0 0 6px;color:var(--muted)}
+.side strong{color:var(--ink);font-weight:500}
+.news{display:flex;align-items:center;gap:8px;margin:16px 0 18px;padding:8px 12px;border-radius:8px;background:var(--chip);font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s}
+.news b{color:var(--ink);font-weight:500}
+.news:hover{background:color-mix(in srgb,var(--chip) 70%,var(--faint))}
+.news span{overflow:hidden;text-overflow:ellipsis}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.textlink{color:var(--muted);font-weight:500;transition:color .2s}.textlink:hover{color:var(--ink)}
+
+/* sections */
+section.sec{padding:112px 0}
+.label{font-size:15px;font-weight:500;margin:0 0 28px}
+.label span{color:var(--muted)}
+
+/* about */
+.about-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.about-list li{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.about-list b{font-weight:500;color:var(--muted)}
+.about-list p{margin:0;font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.38;letter-spacing:-.01em;max-width:34ch}
+
+/* work index */
+.index{list-style:none;margin:0 0 96px;padding:0;font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6.2vw,5.4rem);line-height:1.04;letter-spacing:-.02em;font-variation-settings:"opsz" 72}
+.index li{display:inline}
+.index a{transition:color .25s}
+.index:hover a{color:var(--faint)}
+.index a:hover,.index a:focus-visible{color:var(--ink)}
+.comma{color:var(--faint);margin-right:.28em}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 18px 50px -16px rgba(0,0,0,.35)}
+.peek img{width:100%;height:100%;object-fit:cover;display:block}
+.peek.show{opacity:1}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:72px 40px}
+.cover{display:block;border-radius:14px;overflow:hidden;background:var(--chip);aspect-ratio:16/10}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.card:hover .cover img{transform:scale(1.06)}}
+.card-body{padding-top:20px}
+.tag{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:500}
+.tag span{color:var(--ink);margin-right:6px}
+.card h3{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.12;letter-spacing:-.015em;font-variation-settings:"opsz" 48}
+.meta{margin:0 0 12px;color:var(--muted);font-size:14px}
+.line{margin:0 0 16px;max-width:52ch}
+.more{font-weight:500;display:inline-flex;gap:6px}
+.more span{transition:transform .25s}.more:hover span{transform:translateX(4px)}
+.note{margin:56px 0 0;color:var(--muted);font-size:13px}
+
+/* writing */
+.arts{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--rule)}
+.arts li{border-bottom:1px solid var(--rule)}
+.arts a{display:flex;justify-content:space-between;gap:24px;align-items:baseline;padding:22px 0;font-family:var(--serif);font-weight:500;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.2;letter-spacing:-.01em;transition:padding .3s,color .2s}
+.arts a:after{content:"↗";font-family:var(--sans);font-size:18px;color:var(--muted);transition:transform .25s}
+.arts a:hover{padding-left:10px}.arts a:hover:after{transform:translate(3px,-3px);color:var(--ink)}
+
+/* footer */
+footer{padding:40px 0 56px}
+footer p{margin:0 0 22px}
+footer a{color:var(--muted);transition:color .2s}footer a:hover{color:var(--ink)}
+.copy{color:var(--muted);font-size:14px}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .wrap{padding:0 20px}
+ .top .wrap{grid-template-columns:auto 1fr;gap:12px}
+ .nav{display:none}
+ .hero{padding:96px 0 56px}
+ #field{height:52%;inset:0 0 48% 0}
+ .hero:after{top:30%}
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .pill{height:30px;padding:0 12px;font-size:13px}
+ .side{justify-self:start}
+ section.sec{padding:80px 0}
+ .about-list li{grid-template-columns:1fr;gap:8px}
+ .cards{grid-template-columns:1fr;gap:56px}
+ .index{margin-bottom:64px}
+ .peek{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top-bar"><div class="wrap">
+ <a class="brand" href="#top" aria-label="Temi Owoade, back to top"><svg class="mark" viewBox="0 0 31 34" width="22" height="24" aria-hidden="true" fill-rule="evenodd"><path fill="currentColor" d="M2.62 2.84Q2.25 3.06 1.91 3.44Q1.56 3.81 1.34 4.28Q1.12 4.75 1.09 5.75Q1.06 6.75 1.16 7.28Q1.25 7.81 1.69 9.06Q2.12 10.31 3.09 12.06Q4.06 13.81 4.91 15.03Q5.75 16.25 5.84 16.72Q5.94 17.19 4.19 20.16Q2.44 23.12 1.84 24.66Q1.25 26.19 1.16 27.53Q1.06 28.88 1.16 29.25Q1.25 29.62 1.50 30.03Q1.75 30.44 2.16 30.81Q2.56 31.19 2.97 31.34Q3.38 31.50 4.28 31.56Q5.19 31.62 5.81 31.53Q6.44 31.44 7.78 30.97Q9.12 30.50 10.03 30.06Q10.94 29.62 13.06 28.28Q15.19 26.94 15.62 26.91Q16.06 26.88 18.31 28.25Q20.56 29.62 22.53 30.47Q24.50 31.31 25.94 31.47Q27.38 31.62 27.88 31.53Q28.38 31.44 28.84 31.19Q29.31 30.94 29.59 30.56Q29.88 30.19 30.12 29.34Q30.38 28.50 30.06 26.56Q29.75 24.62 28.72 22.66Q27.69 20.69 26.84 19.44Q26.00 18.19 25.81 17.75Q25.62 17.31 25.62 17.00Q25.62 16.69 25.81 16.25Q26.00 15.81 26.97 14.38Q27.94 12.94 28.84 11.16Q29.75 9.38 30.06 7.53Q30.38 5.69 30.22 5.00Q30.06 4.31 29.84 3.84Q29.62 3.38 29.38 3.16Q29.12 2.94 28.50 2.69Q27.88 2.44 27.09 2.41Q26.31 2.38 25.41 2.53Q24.50 2.69 23.47 3.06Q22.44 3.44 21.47 3.94Q20.50 4.44 18.41 5.75Q16.31 7.06 15.84 7.09Q15.38 7.12 13.25 5.81Q11.12 4.50 9.12 3.62Q7.12 2.75 6.44 2.59Q5.75 2.44 4.94 2.41Q4.12 2.38 3.56 2.50Q3.00 2.62 2.62 2.84ZM23.88 19.41Q24.06 19.50 24.38 19.88Q24.69 20.25 25.25 21.62Q25.81 23.00 25.88 23.97Q25.94 24.94 25.69 25.56Q25.44 26.19 24.88 26.59Q24.31 27.00 23.56 27.09Q22.81 27.19 22.25 27.09Q21.69 27.00 20.19 26.41Q18.69 25.81 18.44 25.50Q18.19 25.19 18.19 24.91Q18.19 24.62 18.38 24.31Q18.56 24.00 19.34 23.38Q20.12 22.75 21.62 21.09Q23.12 19.44 23.41 19.38Q23.69 19.31 23.88 19.41ZM6.75 20.56Q7.38 19.44 7.62 19.38Q7.88 19.31 8.19 19.47Q8.50 19.62 9.72 21.00Q10.94 22.38 11.88 23.16Q12.81 23.94 13.00 24.25Q13.19 24.56 13.19 24.88Q13.19 25.19 12.94 25.50Q12.69 25.81 11.44 26.34Q10.19 26.88 9.34 27.03Q8.50 27.19 7.81 27.09Q7.12 27.00 6.59 26.56Q6.06 26.12 5.81 25.56Q5.56 25.00 5.56 24.31Q5.56 23.62 5.84 22.66Q6.12 21.69 6.75 20.56Z"/></svg><span>Temi Owoade</span></a>
+ <nav class="nav" aria-label="Sections"><a href="#work">work</a><a href="#about">about</a><a href="#writing">writing</a></nav>
+ <div class="ext"><a class="pill" href="https://www.linkedin.com/in/temiowoade839891/" rel="noopener">LinkedIn</a><a class="pill" href="https://medium.com/@temiowoade" rel="noopener">Medium</a></div>
+</div></header>
+
+<main id="top">
+ <section class="hero" aria-label="Intro">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+   <h1 class="statement">
+    <span class="sr">I design the systems, rules and experiences that let intelligent products be built consistently.</span>
+    <span aria-hidden="true">I design the<br><span class="w"><span id="word">systems</span><span class="caret" id="caret"></span></span><br>that let intelligent products be built consistently.</span>
+   </h1>
+   <div class="side">
+    <p><strong>Design Lead</strong> · AI-enabled design systems.</p>
+    <p>Experience design for intelligent systems and physical spaces. Based in Lagos, Nigeria.</p>
+    <a class="news" href="https://medium.com/design-bootcamp/case-study-a-design-system-ai-can-build-from-ongoing-9da2b424d869"><b>New</b><span>Case study: A design system AI can build from · Medium</span></a>
+    <div class="actions"><a class="btn" href="#work">See the work</a><a class="textlink" href="#writing">Read my writing</a></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="work">
+  <div class="wrap">
+   <p class="label reveal">Selected work:</p>
+   <ul class="index reveal"><li><a href="#ai" data-img="images/ai-workflow.jpg">A design system AI can build from</a><span class=comma>,</span></li><li><a href="#wi" data-img="images/wi-app.jpg">WI-App</a><span class=comma>,</span></li><li><a href="#ops" data-img="images/operations.jpg">Reimagining Operations</a><span class=comma>,</span></li><li><a href="#tr" data-img="images/training.jpg">Training Module Automation</a></li></ul>
+   <div class="cards">
+   <article class="card reveal" id="ai">
+    <a class="cover" href="https://medium.com/design-bootcamp/case-study-a-design-system-ai-can-build-from-ongoing-9da2b424d869" tabindex="-1" aria-hidden="true"><img src="images/ai-workflow.jpg" width="1400" height="875" loading="lazy" alt=""></a>
+    <div class="card-body">
+     <p class="tag"><span>01</span> Design system · AI workflow</p>
+     <h3><a href="https://medium.com/design-bootcamp/case-study-a-design-system-ai-can-build-from-ongoing-9da2b424d869">A design system AI can build from</a></h3>
+     <p class="meta">Design Lead · August 2026 to present · Ongoing</p>
+     <p class="line">Led the design system, colour algorithm, UI and information architecture for an enterprise HR platform, so AI coding tools build consistent screens. Client withheld under NDA.</p>
+     <a class="more" href="https://medium.com/design-bootcamp/case-study-a-design-system-ai-can-build-from-ongoing-9da2b424d869" aria-label="Read the case study: A design system AI can build from">Read the case study <span aria-hidden="true">→</span></a>
+    </div>
+   </article>
+   <article class="card reveal" id="wi">
+    <a class="cover" href="https://medium.com/design-bootcamp/case-study-wi-app-electoral-accessibility-app-b365616b2142" tabindex="-1" aria-hidden="true"><img src="images/wi-app.jpg" width="1400" height="875" loading="lazy" alt=""></a>
+    <div class="card-body">
+     <p class="tag"><span>02</span> Accessibility · Mobile</p>
+     <h3><a href="https://medium.com/design-bootcamp/case-study-wi-app-electoral-accessibility-app-b365616b2142">WI-App</a></h3>
+     <p class="meta">Lead Designer · September 2022 to January 2023</p>
+     <p class="line">Mobile-first electoral information app for voters with disabilities, in English, Yoruba, Hausa and Igbo.</p>
+     <a class="more" href="https://medium.com/design-bootcamp/case-study-wi-app-electoral-accessibility-app-b365616b2142" aria-label="Read the case study: WI-App">Read the case study <span aria-hidden="true">→</span></a>
+    </div>
+   </article>
+   <article class="card reveal" id="ops">
+    <a class="cover" href="https://medium.com/design-bootcamp/case-study-streamlining-operations-for-a-global-marketing-brand-b060595181fb" tabindex="-1" aria-hidden="true"><img src="images/operations.jpg" width="1400" height="875" loading="lazy" alt=""></a>
+    <div class="card-body">
+     <p class="tag"><span>03</span> Internal tools · Power Platform</p>
+     <h3><a href="https://medium.com/design-bootcamp/case-study-streamlining-operations-for-a-global-marketing-brand-b060595181fb">Reimagining Operations</a></h3>
+     <p class="meta">Meridian Group (name changed under NDA) · March to April 2023 · 43 days</p>
+     <p class="line">Leave management and recruitment apps on Microsoft Power Platform; the client asked to extend them to other branches.</p>
+     <a class="more" href="https://medium.com/design-bootcamp/case-study-streamlining-operations-for-a-global-marketing-brand-b060595181fb" aria-label="Read the case study: Reimagining Operations">Read the case study <span aria-hidden="true">→</span></a>
+    </div>
+   </article>
+   <article class="card reveal" id="tr">
+    <a class="cover" href="https://medium.com/design-bootcamp/case-study-automating-annual-training-plans-for-an-oil-and-gas-company-b10e5980f76e" tabindex="-1" aria-hidden="true"><img src="images/training.jpg" width="1400" height="875" loading="lazy" alt=""></a>
+    <div class="card-body">
+     <p class="tag"><span>04</span> Automation · Enterprise</p>
+     <h3><a href="https://medium.com/design-bootcamp/case-study-automating-annual-training-plans-for-an-oil-and-gas-company-b10e5980f76e">Training Module Automation</a></h3>
+     <p class="meta">Design Lead · Northgate (name changed under NDA) · February to April 2024 · 8 weeks</p>
+     <p class="line">App that automates annual training plans for an oil and gas company, designed and prototyped in eight weeks.</p>
+     <a class="more" href="https://medium.com/design-bootcamp/case-study-automating-annual-training-plans-for-an-oil-and-gas-company-b10e5980f76e" aria-label="Read the case study: Training Module Automation">Read the case study <span aria-hidden="true">→</span></a>
+    </div>
+   </article>
+   </div>
+   <p class="note">Client names are changed where work is under NDA. Cover images use anonymised or illustrative screens.</p>
+  </div>
+ </section>
+
+ <section class="sec" id="about">
+  <div class="wrap">
+   <p class="label reveal">About me:</p>
+   <ul class="about-list reveal">
+    <li><b>What I do</b><p>I design digital and physical experiences, from product interfaces to the design systems behind them.</p></li>
+    <li><b>What I am good at</b><p>Turning complex, overwhelming products into simple ones, and building the systems that keep them consistent.</p></li>
+    <li><b>What I want next</b><p>To lead design on intelligent products that make everyday living easier, where design, AI and engineering meet.</p></li>
+    <li><b>How AI has changed my work</b><p>The design system is how I brief the AI, each mistake it makes becomes a rule so quality improves over time, and I review a good result as hard as a bad one.</p></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="sec" id="writing">
+  <div class="wrap">
+   <p class="label reveal">Writing:</p>
+   <ul class="arts reveal"><li><a href="https://medium.com/design-bootcamp/5-reasons-you-should-not-follow-design-trends-3d8e909903ab">5 reasons you should not follow design trends</a></li><li><a href="https://medium.com/design-bootcamp/design-is-a-profession-not-for-urgent-2k-nobody-should-tell-you-otherwise-bcdcd6221222">Design is a profession, not for urgent 2k: nobody should tell you otherwise</a></li></ul>
+   <a class="more" href="https://medium.com/@temiowoade" rel="noopener">See more on Medium <span aria-hidden="true">→</span></a>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap">
+ <p>find me on <a href="https://www.linkedin.com/in/temiowoade839891/" rel="noopener">LinkedIn</a>, and read me on <a href="https://medium.com/@temiowoade" rel="noopener">Medium</a>.</p>
+ <p class="copy">© 2026 Temi Owoade · Lagos, Nigeria</p>
+</div></footer>
+
+<div class="peek" id="peek" aria-hidden="true"><img alt="" id="peek-img"></div>
+
+<script>
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var dark=matchMedia('(prefers-color-scheme: dark)');
+
+ /* header background after scroll */
+ var bar=document.getElementById('top-bar');
+ function onScroll(){bar.classList.toggle('solid',scrollY>40)}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+ /* reveal */
+ var rv=[].slice.call(document.querySelectorAll('.reveal'));
+ if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  rv.forEach(function(el){io.observe(el)});
+ }else{rv.forEach(function(el){el.classList.add('in')})}
+
+ /* active nav */
+ var links=[].slice.call(document.querySelectorAll('.nav a'));
+ if('IntersectionObserver' in window){
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
+ }
+
+ /* typing on the headline */
+ var w=document.getElementById('word'),caret=document.getElementById('caret');
+ function reserve(){var box=w.parentNode,keep=w.textContent;w.textContent='experiences';box.style.minWidth='';box.style.minWidth=(box.getBoundingClientRect().width)+'px';w.textContent=keep}
+ reserve();addEventListener('resize',reserve);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);
+ if(reduce){w.textContent='systems, rules and experiences';caret.style.display='none'}
+ else{
+  var words=['systems','rules','experiences'],wi=0,ci=words[0].length,del=false;
+  (function tick(){
+   var full=words[wi],d=90;
+   if(!del){ci++;if(ci>=full.length){ci=full.length;del=true;d=1600}}
+   else{ci--;d=45;if(ci<=0){ci=0;del=false;wi=(wi+1)%words.length;d=380}}
+   w.textContent=full.slice(0,ci);setTimeout(tick,d);
+  })();
+ }
+
+ /* hover preview on the work index */
+ var peek=document.getElementById('peek'),pimg=document.getElementById('peek-img');
+ if(matchMedia('(hover:hover)').matches&&!reduce){
+  var px=0,py=0,tx=0,ty=0,raf=0;
+  function loop(){px+=(tx-px)*.18;py+=(ty-py)*.18;peek.style.transform='translate('+(px+24)+'px,'+(py-110)+'px) scale(1)';raf=requestAnimationFrame(loop)}
+  [].slice.call(document.querySelectorAll('.index a')).forEach(function(a){
+   a.addEventListener('mouseenter',function(e){pimg.src=a.dataset.img;tx=px=e.clientX;ty=py=e.clientY;peek.classList.add('show');if(!raf)loop()});
+   a.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY});
+   a.addEventListener('mouseleave',function(){peek.classList.remove('show');cancelAnimationFrame(raf);raf=0});
+  });
+ }
+
+ /* the field: UI parts drifting at different depths, a few picked out by labelled boxes */
+ var cv=document.getElementById('field'),ctx=cv.getContext('2d');
+ var W=0,H=0,DPR=Math.min(devicePixelRatio||1,2),nodes=[],sprites={},picked=[],lastPick=0;
+ var TAGS=[
+  {t:'token',s:'brand.600',c:'#1F7A8C'},
+  {t:'rule',s:'no raw hex values',c:'#D9573A'},
+  {t:'component',s:'button.primary',c:'#6A5AE0'},
+  {t:'agent',s:'builds from the system',c:'#2E8B57'},
+  {t:'variant',s:'state: focus',c:'#C2410C'},
+  {t:'role',s:'text on surface 16.1:1',c:'#0E7490'}
+ ];
+ var KINDS=['swatch','pill','bar','toggle','card','dot'];
+ function ink(){return dark.matches?'#EDEDEA':'#141414'}
+ function shape(g,k,s){
+  g.fillStyle=ink();
+  var r=function(x,y,w,h,rad){g.beginPath();g.roundRect(x,y,w,h,rad);g.fill()};
+  if(k==='swatch'){r(-s*.5,-s*.5,s,s,s*.18)}
+  else if(k==='pill'){r(-s*1.1,-s*.32,s*2.2,s*.64,s*.32)}
+  else if(k==='bar'){r(-s*1.2,-s*.12,s*2.4,s*.24,s*.12);g.globalAlpha*=.7;r(-s*1.2,s*.25,s*1.5,s*.2,s*.1)}
+  else if(k==='toggle'){r(-s*.7,-s*.38,s*1.4,s*.76,s*.38);g.globalCompositeOperation='destination-out';g.beginPath();g.arc(s*.32,0,s*.27,0,7);g.fill();g.globalCompositeOperation='source-over'}
+  else if(k==='card'){r(-s*.8,-s*.6,s*1.6,s*1.2,s*.16);g.globalCompositeOperation='destination-out';r(-s*.62,-s*.42,s*.7,s*.14,s*.07);r(-s*.62,-s*.16,s*1.1,s*.1,s*.05);g.globalCompositeOperation='source-over'}
+  else{g.beginPath();g.arc(0,0,s*.34,0,7);g.fill()}
+ }
+ function sprite(k,size,blur){
+  var key=k+size+'|'+blur+'|'+dark.matches;if(sprites[key])return sprites[key];
+  var pad=blur*3+size*1.4,c=document.createElement('canvas'),n=Math.ceil((size*2.6+pad*2)*DPR);
+  c.width=c.height=n;var g=c.getContext('2d');g.scale(DPR,DPR);g.translate(n/DPR/2,n/DPR/2);
+  if(blur>0)g.filter='blur('+blur+'px)';g.globalAlpha=1;shape(g,k,size);
+  return sprites[key]={c:c,n:n/DPR};
+ }
+ function size(){
+  var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  var count=Math.round(Math.min(70,Math.max(28,W*H/16000)));nodes=[];
+  for(var i=0;i<count;i++){
+   var z=Math.random();                                   /* 0 far, 1 near focus plane */
+   var focus=Math.abs(z-.55);                             /* distance from the focus plane */
+   var blur=Math.round(Math.min(7,focus*14));
+   var s=Math.round(8+z*14);
+   nodes.push({x:Math.random()*W,y:Math.random()*H,z:z,k:KINDS[i%KINDS.length],s:s,blur:blur,
+    a:.16+(1-focus)*.42,vx:(Math.random()-.5)*.12*(.4+z),vy:(Math.random()-.5)*.06*(.4+z),ph:Math.random()*6.28});
+  }
+  nodes.sort(function(a,b){return a.z-b.z});
+  pick(true);
+ }
+ function pick(first){
+  var inside=function(n){return n.x>50&&n.x<W-190&&n.y>90&&n.y<H-60};
+  var sharp=nodes.filter(function(n){return n.blur<=1&&inside(n)});
+  if(sharp.length<3)sharp=nodes.filter(inside);
+  if(!sharp.length){picked=[];return}
+  var n=Math.min(W<700?2:3,sharp.length),out=[],used={};
+  var start=first?0:Math.floor(Math.random()*TAGS.length);
+  var far=function(c){return out.every(function(o){return Math.hypot(o.n.x-c.x,o.n.y-c.y)>170})};
+  for(var i=0;i<n;i++){var j,tries=0;do{j=Math.floor(Math.random()*sharp.length);tries++}while((used[j]||!far(sharp[j]))&&tries<40);if(tries>=40)break;used[j]=1;
+   out.push({n:sharp[j],tag:TAGS[(start+i+(first?0:picked.length))%TAGS.length],born:performance.now()})}
+  picked=out;
+ }
+ function label(p,t){
+  var n=p.n,age=Math.min(1,(t-p.born)/500),bw=n.s*2.6+14,bh=n.s*1.6+12,x=n.x-bw/2,y=n.y-bh/2;
+  ctx.save();ctx.globalAlpha=age;
+  ctx.strokeStyle=p.tag.c;ctx.lineWidth=1.25;ctx.strokeRect(x,y,bw,bh);
+  ctx.fillStyle=p.tag.c;ctx.globalAlpha=age*.08;ctx.fillRect(x,y,bw,bh);ctx.globalAlpha=age;
+  ctx.font='500 11px Geist,system-ui,sans-serif';var tw=ctx.measureText(p.tag.t).width+10;
+  ctx.fillRect(x-.6,y-17,tw,17);ctx.fillStyle='#fff';ctx.fillText(p.tag.t,x+4.4,y-5);
+  ctx.fillStyle=p.tag.c;ctx.font='12px Geist,system-ui,sans-serif';ctx.fillText(p.tag.s,x,y+bh+14);
+  ctx.restore();
+ }
+ function frame(t){
+  ctx.clearRect(0,0,W,H);
+  for(var i=0;i<nodes.length;i++){
+   var n=nodes[i];
+   if(!reduce){n.x+=n.vx;n.y+=n.vy+Math.sin(t/2400+n.ph)*.04;
+    if(n.x<-40)n.x=W+40;if(n.x>W+40)n.x=-40;if(n.y<-40)n.y=H+40;if(n.y>H+40)n.y=-40}
+   var sp=sprite(n.k,n.s,n.blur);ctx.globalAlpha=n.a;ctx.drawImage(sp.c,n.x-sp.n/2,n.y-sp.n/2,sp.n,sp.n);
+  }
+  ctx.globalAlpha=1;
+  /* lines between picked parts */
+  for(var k=0;k<picked.length-1;k++){
+   var a=picked[k].n,b=picked[k+1].n,g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+   g.addColorStop(0,picked[k].tag.c);g.addColorStop(1,picked[k+1].tag.c);
+   ctx.save();ctx.globalAlpha=.45*Math.min(1,(t-picked[k+1].born)/600);ctx.strokeStyle=g;ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
+  }
+  picked.forEach(function(p){label(p,t)});
+  if(!reduce&&picked.some(function(p){return p.n.x>W-150||p.n.x<20||p.n.y<70||p.n.y>H-30})){lastPick=t;pick(false)}
+  if(!reduce&&t-lastPick>3800){lastPick=t;pick(false)}
+  if(!reduce&&visible)requestAnimationFrame(frame);
+ }
+ var visible=true;
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!visible){visible=true;requestAnimationFrame(frame)}visible=v}).observe(cv)}
+ size();lastPick=performance.now();
+ var rs;addEventListener('resize',function(){clearTimeout(rs);rs=setTimeout(function(){size();if(reduce)frame(performance.now())},150)});
+ dark.addEventListener&&dark.addEventListener('change',function(){sprites={};if(reduce)frame(performance.now())});
+ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){requestAnimationFrame(frame)})}else{requestAnimationFrame(frame)}
+})();
+</script>
+</body>
+</html>
