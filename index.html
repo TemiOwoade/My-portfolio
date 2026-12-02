@@ -246,6 +246,18 @@ footer a{color:var(--muted);transition:color .2s}footer a:hover{color:var(--ink)
 <script>
 (function(){
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ /* in-page links: scroll smoothly without adding #section to the address,
+    and never jump on load because of a leftover #section */
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ if(location.hash){history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href');var t=id==='#top'?document.body:document.querySelector(id);if(!t)return;
+  e.preventDefault();
+  if(id==='#top')scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  else t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+ });
  var dark=matchMedia('(prefers-color-scheme: dark)');
 
  /* header background after scroll */
