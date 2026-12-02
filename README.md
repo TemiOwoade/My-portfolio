@@ -2,7 +2,7 @@
 
 One-page portfolio site: Design Lead, AI-enabled design systems.
 
-Live: https://temi-owoade.netlify.app
+Live: https://temi-owoade.vercel.app
 
 - `index.html` — the whole page (HTML, CSS and JavaScript in one file)
 - `images/` — case-study covers and the link-preview image
