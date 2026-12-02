@@ -371,23 +371,22 @@ footer a{color:var(--muted);transition:color .2s}footer a:hover{color:var(--ink)
   var pad=blur*3+size*1.6,c=document.createElement('canvas'),n=Math.ceil((size*2.6+pad*2)*DPR);
   c.width=c.height=n;var g=c.getContext('2d');g.scale(DPR,DPR);g.translate(n/DPR/2,n/DPR/2);
   if(blur>0)g.filter='blur('+blur+'px)';
-  if(dk){g.shadowColor='rgba(237,237,234,.45)';g.shadowBlur=size*.9*DPR}   /* a soft glow so shapes read on dark */
   g.globalAlpha=1;shape(g,k,size);
   return sprites[key]={c:c,n:n/DPR};
  }
  function steps(){return W<700?[STEPS[0],STEPS[1],STEPS[3]]:STEPS}
  function size(){
   var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
-  var count=W<700?Math.round(Math.min(34,Math.max(18,W*H/20000))):Math.round(Math.min(70,Math.max(28,W*H/16000)));
+  var count=W<700?14:Math.round(Math.min(36,Math.max(16,W*H/30000)));
   nodes=[];
   for(var i=0;i<count;i++){
-   var z=Math.random(),focus=Math.abs(z-.55),blur=Math.round(Math.min(7,focus*14)),s=Math.round(8+z*14);
+   var z=Math.random(),focus=Math.abs(z-.55),blur=Math.round(3+focus*8),s=Math.round(7+z*9);
    nodes.push({x:Math.random()*W,y:Math.random()*H,z:z,k:KINDS[i%KINDS.length],s:s,blur:blur,
-    a:.16+(1-focus)*.42,vx:(Math.random()-.5)*.12*(.4+z),vy:(Math.random()-.5)*.06*(.4+z),ph:Math.random()*6.28});
+    a:.07+(1-focus)*.13,vx:(Math.random()-.5)*.08*(.4+z),vy:(Math.random()-.5)*.04*(.4+z),ph:Math.random()*6.28});
   }
   if(W<700){                                              /* phones: a few in-focus parts in the space above the headline */
    var st=document.querySelector('.statement'),cr=cv.getBoundingClientRect(),zb=Math.max(120,(st?st.getBoundingClientRect().top-cr.top:H)-46);
-   for(var q=0;q<6;q++){var nd=nodes[q];nd.z=.55;nd.blur=0;nd.s=14;nd.a=.55;nd.x=24+(W-174)*(q+.5)/6;nd.y=90+Math.random()*Math.max(10,zb-110)}
+   for(var q=0;q<6;q++){var nd=nodes[q];nd.z=.55;nd.blur=3;nd.s=12;nd.a=.18;nd.x=24+(W-174)*(q+.5)/6;nd.y=90+Math.random()*Math.max(10,zb-110)}
   }
   nodes.sort(function(a,b){return a.z-b.z});
   newRun(performance.now());
@@ -401,8 +400,7 @@ footer a{color:var(--muted);transition:color .2s}footer a:hover{color:var(--ink)
   for(var i=0;i<N;i++){
    var a=x0+(x1-x0)*i/N,b=x0+(x1-x0)*(i+1)/N;
    var cand=nodes.filter(function(n){return n.x>=a&&n.x<b&&n.y>top&&n.y<bot&&out.every(function(o){return Math.hypot(o.n.x-n.x,o.n.y-n.y)>gap})});
-   var sharp=cand.filter(function(n){return n.blur<=1});
-   var pool=sharp.length?sharp:cand;
+   var pool=cand;
    if(!pool.length)pool=nodes.filter(function(n){return n.x>x0&&n.x<x1&&n.y>top&&n.y<bot&&out.every(function(o){return o.n!==n&&Math.hypot(o.n.x-n.x,o.n.y-n.y)>gap})});
    if(!pool.length)continue;
    out.push({n:pool[Math.floor(Math.random()*pool.length)],tag:list[i]});
@@ -424,6 +422,10 @@ footer a{color:var(--muted);transition:color .2s}footer a:hover{color:var(--ink)
   ctx.globalAlpha=al*Math.min(1,e*1.4);
   ctx.fillStyle=isDark()?lift(p.tag.c):p.tag.c;ctx.font='12px Geist,system-ui,sans-serif';ctx.fillText(p.tag.s,x,y+bh+14);
   ctx.restore();
+ }
+ function focusPart(p,f){                                 /* the picked part comes into focus */
+  if(f<=0)return;var n=p.n,sp=sprite(n.k,n.s,0),sc=1+.12*f,w=sp.n*sc;
+  ctx.save();ctx.globalAlpha=.85*f;ctx.drawImage(sp.c,n.x-w/2,n.y-w/2,w,w);ctx.restore();
  }
  function link(a,b,q,fade){
   if(q<=0||fade<=0)return;
@@ -448,7 +450,7 @@ footer a{color:var(--muted);transition:color .2s}footer a:hover{color:var(--ink)
   if(run&&run.picks.length){
    var P=run.picks,fade=reduce?1:1-ease((t-run.end)/FADE);
    for(var k=1;k<P.length;k++){link(P[k-1],P[k],reduce?1:ease((t-P[k].at)/DRAW),fade)}
-   for(var j=0;j<P.length;j++){var at=j?P[j].at+DRAW*.6:P[j].at;label(P[j],reduce?1:ease((t-at)/APPEAR),fade)}
+   for(var j=0;j<P.length;j++){var at=j?P[j].at+DRAW*.6:P[j].at,e=reduce?1:ease((t-at)/APPEAR);focusPart(P[j],e*fade);label(P[j],e,fade)}
    if(!reduce&&t>run.end+FADE+250)newRun(t);
   }
   if(!reduce&&running())requestAnimationFrame(frame);else ticking=false;
